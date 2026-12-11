@@ -45,13 +45,17 @@ graph LR
 
 ## PostHog (product events, logs, error tracking)
 
-[`src/lib/posthog.ts`](../src/lib/posthog.ts) initialises `posthog-js` against the EU cloud when both
-`VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` are embedded at build time (GitHub Actions secrets of the
-same names; see `.env.example`). Without both values PostHog is a no-op and local dev only warns.
+[`src/lib/posthog.ts`](../src/lib/posthog.ts) initialises `posthog-js` when `VITE_POSTHOG_KEY` is
+embedded at build time (GitHub Actions secret of the same name; see `.env.example`). Events go through
+the first-party reverse proxy `https://yes.salnikov.no` (in front of the EU cloud, `ui_host`
+`https://eu.posthog.com`); set `VITE_POSTHOG_HOST` (repository variable `POSTHOG_HOST` in CI) only to
+override it. Without the key PostHog is a no-op and local dev only warns.
 
-- **Cookieless:** `persistence: 'memory'` — no cookies, localStorage or sessionStorage; the anonymous
-  id is regenerated on every load, matching the Application Insights stance above. Session recording
-  is disabled. The production smoke test (`e2e/build-config.spec.ts`) fails if `ph_*` storage appears.
+- **Cookieless:** `cookieless_mode: 'always'` plus `persistence: 'memory'` — no cookies, localStorage or
+  sessionStorage; PostHog derives a privacy-preserving identity hash server-side. **Cookieless server
+  hash mode must be enabled in the PostHog project settings**, otherwise these events are dropped.
+  Session recording is disabled. The production smoke test (`e2e/build-config.spec.ts`) fails if
+  `ph_*` storage appears.
 - **Product events:** `track()` forwards only the allow-listed events in `POSTHOG_EVENTS`
   (`src/lib/analytics.ts`) with a reduced property set (no allergy details).
 - **Logs:** service `kakeklar-web` — `plan share completed` (info, `src/App.tsx`), `meny cart creation

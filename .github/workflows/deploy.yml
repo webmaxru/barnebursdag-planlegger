@@ -64,7 +64,8 @@ jobs:
           VITE_APPLICATIONINSIGHTS_CONNECTION_STRING: ${{ vars.ANALYTICS_ENABLED == '1' && secrets.APPINSIGHTS_CONNECTION_STRING || '' }}
           VITE_FEATURE_MENY_CART: ${{ vars.FEATURE_MENY_CART }}
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
-          VITE_POSTHOG_HOST: ${{ secrets.VITE_POSTHOG_HOST }}
+          # Optional override; the app defaults to the https://yes.salnikov.no reverse proxy.
+          VITE_POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
           BUILD_SOURCEMAP: ${{ secrets.POSTHOG_CLI_API_KEY != '' && 'hidden' || '' }}
 
       - name: Upload source maps to PostHog
@@ -95,7 +96,7 @@ jobs:
           EXPECT_PRODUCTION_CONFIG: 1
           EXPECT_ANALYTICS_ENABLED: ${{ vars.ANALYTICS_ENABLED }}
           EXPECT_MENY_ENABLED: ${{ vars.FEATURE_MENY_CART }}
-          EXPECT_POSTHOG_HOST: ${{ secrets.VITE_POSTHOG_HOST }}
+          EXPECT_POSTHOG_HOST: ${{ secrets.VITE_POSTHOG_KEY != '' && (vars.POSTHOG_HOST || 'https://yes.salnikov.no') || '' }}
 
       - uses: actions/upload-artifact@v4
         with:
