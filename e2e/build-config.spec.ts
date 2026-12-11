@@ -16,8 +16,11 @@ test('production build matches injected analytics and MENY flags', async ({ page
   await page.route(/(?:dc\.services\.visualstudio\.com|applicationinsights\.azure\.com)/, (route) =>
     route.abort()
   );
-  // Count PostHog traffic without sending CI events to the production project.
-  await page.route(/posthog\.com/, (route) => {
+  // Count PostHog traffic (proxy or direct) without sending CI events to the production project.
+  const posthogPattern = posthogHost
+    ? new RegExp(`(?:posthog\\.com|${posthogHost.replace(/^https:\/\//, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`)
+    : /posthog\.com/;
+  await page.route(posthogPattern, (route) => {
     posthogRequests.push(route.request().url());
     return route.abort();
   });
