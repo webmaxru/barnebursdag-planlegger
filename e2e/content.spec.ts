@@ -71,7 +71,8 @@ test('content is crawlable with unique metadata and real not-found responses', a
   expect(changelog).toContain('Handlelisten kan sendes til en handlekurv hos MENY');
   expect(changelog).toContain('2. desember 2026');
   const home = await (await request.get('/')).text();
-  expect(home).toContain('Ny: Prisindeks for barnebursdag – november 2026');
+  expect(home).toContain('Prisindeks for barnebursdag – november 2026 (siste måling)');
+  expect(home).not.toContain('Ny: Prisindeks');
   expect(home).toContain('679,50 kr');
   expect(home).toContain('href="/guider/prisindeks-bursdagskurv"');
   const index = await (await request.get('/guider/prisindeks-bursdagskurv')).text();

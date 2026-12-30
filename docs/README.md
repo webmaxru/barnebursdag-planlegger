@@ -12,7 +12,14 @@ Detailed documentation for the Norwegian kids' birthday party purchase planner.
 | [webmcp.md](webmcp.md) | **WebMCP tools**: exposing the planner to in-browser AI agents (`document.modelContext`), the two imperative tools, input/result schemas |
 | [development.md](development.md) | Local setup, scripts, env vars, ports, icon generation, **e2e tests** |
 | [deployment.md](deployment.md) | Azure Static Web Apps Free, managed Functions, CI/CD (**e2e gate**), settings, cutover |
-| [analytics.md](analytics.md) | Cookieless Application Insights, the no-cookie-banner rationale, event catalog, engagement workbook |
+| [analytics.md](analytics.md) | Cookieless Application Insights + PostHog (calculator and prerendered guides), the no-cookie-banner rationale, event catalog, engagement workbook |
+| [content.md](content.md) | Guides/recipes/trust pages in `content/`, prerender pipeline, AdSense meta vs hidden units |
+| [prisindeks.md](prisindeks.md) | Monthly party-basket price index: files, refresh steps, stale-month wording |
+| [prices.md](prices.md) | Price data behind the calculator ranges |
+| [affiliate.md](affiliate.md) | Affiliate «Hvor kjøpe» boxes (off by default) |
+| [traffic-kit.md](traffic-kit.md) | Sharing/traffic material |
+| [adsense-reapply.md](adsense-reapply.md) | Historical AdSense rejection analysis (superseded in part — units are hidden, see content.md) |
+| [adsense-round3.md](adsense-round3.md) | Historical round-3 audit and changes |
 
 ## At a glance
 

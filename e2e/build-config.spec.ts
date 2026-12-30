@@ -43,4 +43,17 @@ test('production build matches injected analytics and MENY flags', async ({ page
     await page.waitForTimeout(500);
     expect(analyticsChunks).toHaveLength(0);
   }
+
+  // Prerendered guides carry the cookieless PostHog pageview beacon (no app
+  // bundle there), and it must not store anything either.
+  if (posthogHost) {
+    const before = posthogRequests.length;
+    await page.goto('/guider/hvor-mye-mat-til-barnebursdag?test=1');
+    await expect
+      .poll(() => posthogRequests.slice(before).some((url) => url.startsWith(posthogHost) && url.includes('/i/v0/e/')))
+      .toBe(true);
+    expect(await page.evaluate(() => document.cookie)).not.toMatch(/ph_/);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('ph_')))).toEqual([]);
+    expect(await page.evaluate(() => Object.keys(sessionStorage).filter((key) => key.startsWith('ph_')))).toEqual([]);
+  }
 });

@@ -1,5 +1,7 @@
 # AdSense: what this PR fixes, and the re-apply checklist
 
+> **Units hidden (30 Dec 2026):** blank AdSense units are no longer emitted; the account meta tag and `ads.txt` stay for verification. Units return only with `VITE_ADSENSE_UNITS=1` after approval — see [content.md](content.md). This document is the historical analysis; do not re-apply from it without a fresh decision.
+
 ## Why the site was rejected ("low value content")
 
 Google's policy (Google Publisher Policies → Inventory value, read 16 Oct 2026):

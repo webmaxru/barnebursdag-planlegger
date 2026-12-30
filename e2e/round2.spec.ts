@@ -25,16 +25,37 @@ test('legacy author URL redirects permanently to the developer page', async ({ r
   expect(res.headers()['location']).toBe('/om-utvikleren');
 });
 
-test('ad slots use an AdSense-approved Norwegian label and stay off trust pages, hubs and the calculator', async ({ request }) => {
-  const guide = await (await request.get('/guider/hvor-mye-mat-til-barnebursdag')).text();
-  expect(guide).toContain('<p class="ad-label">Annonser</p>');
-  expect(guide).toContain('adsbygoogle.js');
-  for (const path of ['/', '/om-kakeklar', '/om-utvikleren', '/personvern', '/vilkar', '/kontakt', '/guider', '/oppskrifter']) {
+test('blank AdSense units are hidden everywhere, meta tag and ads.txt are kept', async ({ request }) => {
+  for (const path of ['/', '/guider/hvor-mye-mat-til-barnebursdag', '/oppskrifter/bursdagsmuffins', '/om-kakeklar', '/om-utvikleren', '/personvern', '/vilkar', '/kontakt', '/guider', '/oppskrifter', '/nytt']) {
     const html = await (await request.get(path)).text();
     expect(html, path).not.toContain('adsbygoogle.js');
     expect(html, path).not.toContain('ad-slot');
     expect(html, path).toContain('google-adsense-account');
+    expect(html, path).toContain('ca-pub-6118980043742623');
   }
+  const adsTxt = await (await request.get('/ads.txt')).text();
+  expect(adsTxt).toContain('google.com, pub-6118980043742623, DIRECT, f08c47fec0942fa0');
+});
+
+test('homepage names its audience, author and method in both views', async ({ page, request }) => {
+  const home = await (await request.get('/')).text();
+  expect(home).toContain('For norske foreldre');
+  expect(home).toContain('Maxim Salnikov');
+  expect(home).toContain('/guider/slik-beregner-kakeklar');
+  await page.goto('/');
+  const line = page.getByTestId('trust-line');
+  await expect(line).toContainText('For norske foreldre');
+  await expect(line.getByRole('link', { name: 'Maxim Salnikov' })).toHaveAttribute('href', '/om-utvikleren');
+  await expect(line.getByRole('link', { name: 'slik beregnes mengdene' })).toHaveAttribute('href', '/guider/slik-beregner-kakeklar');
+  await page.goto('/?gjester=10&alder=6');
+  await expect(page.getByTestId('trust-line')).toContainText('far til to barn');
+});
+
+test('nytt records the December trust and price-index changes', async ({ request }) => {
+  const html = await (await request.get('/nytt')).text();
+  expect(html).toContain('30. desember 2026');
+  expect(html).toContain('Desembermålingen er ikke publisert ennå');
+  expect(html).toContain('Tomme annonseplasser vises ikke lenger');
 });
 
 test('affiliate links are off by default', async ({ request }) => {

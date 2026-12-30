@@ -58,6 +58,16 @@ override it. Without the key PostHog is a no-op and local dev only warns.
   `ph_*` storage appears.
 - **Product events:** `track()` forwards only the allow-listed events in `POSTHOG_EVENTS`
   (`src/lib/analytics.ts`) with a reduced property set (no allergy details).
+- **Prerendered pages:** guides, recipes, hubs and trust pages are static HTML with no app bundle,
+  so `scripts/prerender.mjs` injects a tiny cookieless `$pageview` beacon
+  (`scripts/prerender-analytics.mjs`) whenever `VITE_POSTHOG_KEY` is set at build time. It POSTs to
+  `<host>/i/v0/e/` (same reverse proxy) with the `$posthog_cookieless` sentinel distinct id,
+  `$cookieless_mode: true` and `$process_person_profile: false` — no cookies, no
+  local/session storage, no persistent identifier, and only `origin + pathname` is sent (query
+  string and fragment are stripped). The app shell does not get the beacon; the calculator already
+  loads posthog-js. `scripts/verify-production-build.mjs` fails the production build if a guide
+  lacks the beacon while a key is configured, and `e2e/build-config.spec.ts` asserts the guide
+  request fires with no `ph_*` storage. Without a key, prerendered pages ship no analytics.
 - **Logs:** service `kakeklar-web` — `plan share completed` (info, `src/App.tsx`), `meny cart creation
   completed` (info) and `meny cart creation failed` with `failure_kind` (error, `src/components/MenyCart.tsx`).
 - **Error tracking:** unhandled errors and rejections. CI uploads hidden source maps with
@@ -74,6 +84,7 @@ override it. Without the key PostHog is a no-op and local dev only warns.
 | Event | Fires when | Properties |
 |-------|-----------|------------|
 | *(pageView)* | App initialises | name `Kakeklar` |
+| `$pageview` (PostHog) | Prerendered guide/recipe/trust page loads | `$pathname`, `$title`, `$referrer` (no query string) |
 | `wizard_started` | Wizard starts | – |
 | `wizard_step` | Wizard step changes | `step` |
 | `wizard_completed` | Wizard completes | – |

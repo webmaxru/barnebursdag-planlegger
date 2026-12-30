@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "planlegging",
   "date": "2026-11-25",
-  "updated": "2026-12-02",
+  "updated": "2026-12-30",
   "related": [
     "budsjett-for-barnebursdag",
     "hvor-mye-mat-til-barnebursdag",
@@ -28,7 +28,7 @@
     },
     {
       "q": "Hvor ofte oppdateres prisindeksen?",
-      "a": "Jeg prøver å oppdatere den én gang i måneden med samme kurv og samme regler, slik at tallene kan sammenlignes over tid. Datoen for siste innsamling står øverst i artikkelen."
+      "a": "Målet er én måling i måneden med samme kurv og samme regler, slik at tallene kan sammenlignes over tid. November 2026 er siste publiserte måling; desembermålingen er ikke publisert ennå. Datoen for siste innsamling står øverst i artikkelen."
     }
   ],
   "sources": [
@@ -38,9 +38,9 @@
   ]
 }
 ---
-*Priser hentet 25. november 2026. Neste oppdatering: rundt 25. desember 2026.*
+*Priser hentet 25. november 2026. Dette er siste publiserte måling; desembermålingen er ikke publisert ennå, så tallene under er novembertall.*
 
-Hva koster egentlig maten til en barnebursdag? Jeg har to barn, på 15 og 4 år, og har handlet til nok bursdager til å vite at summen på kvitteringen sjelden stemmer med det jeg hadde i hodet. Derfor har jeg laget en fast bursdagskurv og sjekker hva den koster hos Oda, MENY og REMA 1000. Samme varer, samme mengder, samme regler hver måned.
+Hva koster egentlig maten til en barnebursdag? Jeg har to barn, på 15 og 4 år, og har handlet til nok bursdager til å vite at summen på kvitteringen sjelden stemmer med det jeg hadde i hodet. Derfor har jeg laget en fast bursdagskurv og sjekker hva den koster hos Oda, MENY og REMA 1000. Samme varer, samme mengder, samme regler hver gang jeg måler.
 
 Kort fortalt: i november kostet kjernekurven for 10 barn **679,50 kr hos REMA 1000**, **813,10 kr hos MENY** og **825,00 kr hos Oda**. Det blir 68 til 82,50 kr per barn.
 
@@ -135,6 +135,6 @@ Kurven er bevisst enkel. Mange kjøper ferdig kake og iskake, og da øker summen
 - Varer som ikke fantes i en butikk, er merket «ikke funnet». Jeg har ikke anslått noen priser.
 - Jeg har ingen avtale med noen av butikkene, og de har ikke sett tallene på forhånd.
 
-## Oppdateres månedlig
+## Neste måling
 
-Denne siden oppdateres rundt den 25. hver måned med samme kurv og samme regler. Neste måling er planlagt rundt 25. desember 2026. Hvis en vare forsvinner fra sortimentet, bytter jeg til den nærmeste og skriver det i tabellen.
+Målet er å måle den samme kurven med de samme reglene omtrent én gang i måneden, men desembermålingen er ikke publisert ennå. Jeg setter ikke en ny dato her før tallene faktisk er hentet; når neste måling er klar, oppdateres datoen øverst, tabellen og totalsummene på denne siden. Hvis en vare forsvinner fra sortimentet, bytter jeg til den nærmeste og skriver det i tabellen.

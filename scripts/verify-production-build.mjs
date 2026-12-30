@@ -41,4 +41,17 @@ if (!analyticsEnabled && expectedConnectionString && content.includes(expectedCo
   throw new Error('Analytics is disabled, but the connection string remains in the production bundle.');
 }
 
+if (posthogKey) {
+  const guide = await readFile(path.join(dist, 'guider', 'hvor-mye-mat-til-barnebursdag', 'index.html'), 'utf8');
+  if (!guide.includes('data-kakeklar-analytics="posthog-cookieless"') || !guide.includes(posthogKey)) {
+    throw new Error('Prerendered guide is missing the cookieless PostHog pageview beacon.');
+  }
+  if (guide.includes('ad-slot') || guide.includes('adsbygoogle.js')) {
+    throw new Error('Prerendered guide still carries blank AdSense units.');
+  }
+  if (!guide.includes('google-adsense-account')) {
+    throw new Error('Prerendered guide lost the AdSense account meta tag.');
+  }
+}
+
 console.log('Production bundle contains build-time configuration and no runtime config endpoint.');

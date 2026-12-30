@@ -3,7 +3,7 @@
   "title": "Personvernerklæring",
   "description": "Hva Kakeklar lagrer, hvilke informasjonskapsler som brukes, hvordan annonser fra Google AdSense fungerer og hvordan du endrer samtykket ditt.",
   "date": "2026-08-07",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "section": "sider",
   "slug": "personvern"
 }
@@ -24,7 +24,7 @@ Planen din (antall gjester, alder, valg av mat og allergier) ligger i adressen t
 
 Produksjonssiden kan bruke Microsoft Application Insights for enkel, cookieløs bruksstatistikk – for eksempel om kalkulatoren blir brukt eller en handleliste blir skrevet ut. Vi bruker ikke informasjonskapsler, vedvarende bruker-ID eller øktlagring for denne statistikken. Statistikken er deaktivert når tjenesten ikke har en konfigurasjon for den.
 
-Vi bruker også [PostHog](https://posthog.com) (EU-skyen) på samme cookieløse måte: hendelser som «plan delt» eller «handleliste skrevet ut», tekniske feilmeldinger og logger når en deling eller MENY-handlekurv fullføres. PostHog setter ingen informasjonskapsler og lagrer ingenting i nettleseren; identifikatoren ligger bare i minnet og forsvinner når du lukker eller laster siden på nytt. Det sendes ikke navn, kontaktinformasjon eller allergivalg. Opptak av økter er slått av.
+Vi bruker også [PostHog](https://posthog.com) (EU-skyen) på samme cookieløse måte: sidevisninger på guider, oppskrifter og informasjonssider (bare sidens adresse uten spørsmålstegn-delen), hendelser som «plan delt» eller «handleliste skrevet ut», tekniske feilmeldinger og logger når en deling eller MENY-handlekurv fullføres. PostHog setter ingen informasjonskapsler og lagrer ingenting i nettleseren; identifikatoren ligger bare i minnet og forsvinner når du lukker eller laster siden på nytt. Det sendes ikke navn, kontaktinformasjon eller allergivalg. Opptak av økter er slått av.
 
 ## Prisoppslag og eksterne tjenester
 
@@ -38,7 +38,7 @@ Skriptet sender bare noe når en AI-agent faktisk bruker et av verktøyene: da s
 
 ## Annonser fra Google AdSense
 
-For å dekke drift kan Kakeklar vise annonser levert av Google AdSense. Da gjelder følgende:
+Akkurat nå vises det ingen annonseenheter på Kakeklar. For å dekke drift kan Kakeklar senere vise annonser levert av Google AdSense. Da gjelder følgende:
 
 - Tredjepartsleverandører, inkludert Google, bruker informasjonskapsler og lignende teknologi for å vise annonser basert på dine tidligere besøk på dette og andre nettsteder.
 - Googles bruk av annonseinformasjonskapsler gjør det mulig for Google og partnerne å vise annonser til deg basert på besøk på kakeklar.no og/eller andre nettsteder.
