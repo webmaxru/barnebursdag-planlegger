@@ -35,7 +35,16 @@
       "a": "Standardforslaget er 120 g oppkuttet frukt i gruppen 3–4 år, 130 g i gruppen 5–6 år og 140 g i gruppen 7 år og eldre."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Frukt, bær eller grønnsaker bør være en del av alle måltider",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/frukt-baer-eller-gronnsaker-bor-vaere-en-del-av-alle-maltider"
+    },
+    {
+      "title": "Mattilsynet: De 14 allergenene som alltid skal merkes",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/slik-skal-allergenene-merkes/de-14-allergenene"
+    }
+  ]
 }
 ---
 

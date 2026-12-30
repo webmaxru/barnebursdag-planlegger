@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "hvor-mye-mat-til-barnebursdag",
     "polsefest-barnebursdag",
@@ -26,7 +26,16 @@
       "a": "Frossenpizza er enklest. Hjemmelaget langpannepizza gir mange små biter og kan forberedes dagen før. Begge fungerer fint."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: De 14 allergenene som alltid skal merkes",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/slik-skal-allergenene-merkes/de-14-allergenene"
+    },
+    {
+      "title": "Helsedirektoratet: Frukt, bær eller grønnsaker bør være en del av alle måltider",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/frukt-baer-eller-gronnsaker-bor-vaere-en-del-av-alle-maltider"
+    }
+  ]
 }
 ---
 Pizza følger samme regel som pølser i kalkulatoren: 1,5 stykker eller minipizzaer per barn for 3–4-åringer, 2 for 5–6-åringer og 2,5 for 7–9-åringer. En vanlig pizza på rundt 30 cm deles i 8 stykker. Ti barn på 6 år trenger altså 20 stykker, det vil si 3 pizzaer. Er det sultne 8–9-åringer eller voksne som spiser med? Legg én ekstra pizza i fryseren.

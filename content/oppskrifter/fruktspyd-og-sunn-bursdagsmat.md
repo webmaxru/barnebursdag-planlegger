@@ -6,7 +6,7 @@
   "section": "oppskrifter",
   "category": "barnehage",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "image": {
     "src": "/img/oppskrifter/fruktspyd-og-sunn-bursdagsmat.svg",
     "png": "/img/oppskrifter/fruktspyd-og-sunn-bursdagsmat.png",
@@ -39,7 +39,16 @@
       "a": "Melon, druer og jordbær kan skjæres dagen før. Eple og banan blir brune, så de bør skjæres samme dag, og spydene settes sammen et par timer før festen."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Frukt, bær eller grønnsaker bør være en del av alle måltider",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/frukt-baer-eller-gronnsaker-bor-vaere-en-del-av-alle-maltider"
+    },
+    {
+      "title": "Helsedirektoratet: Servering av kaker, kjeks, is, saft og liknende bør begrenses i barnehagen. Godteri, snacks og brus bør unngås",
+      "url": "https://www.helsedirektoratet.no/retningslinjer/mat-og-maltider-i-barnehagen/anbefalinger-for-mat-og-maltider-i-barnehagen/servering-av-kaker-kjeks-is-saft-og-liknende-bor-begrenses-i-barnehagen-godteri-snacks-og-brus-bor-unngas"
+    }
+  ],
   "recipe": {
     "name": "Fruktspyd til barnebursdag",
     "yield": "10 spyd",

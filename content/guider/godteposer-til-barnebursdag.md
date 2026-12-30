@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "planlegging",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "allergier-i-barnebursdag",
     "budsjett-for-barnebursdag",
@@ -31,7 +31,16 @@
       "a": "Det er lurt. Mange barn har nøtteallergi, og mange barnehager og skoler er nøttefrie. Sjekk også merkingen for spor av nøtter."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Godteri, snacks og søte bakevarer bør begrenses",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/godteri-snacks-og-sote-bakevarer-bor-begrenses"
+    },
+    {
+      "title": "Mattilsynet: «Spor av»-merking (spormerking)",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/spor-av-merking-spormerking"
+    }
+  ]
 }
 ---
 Én godtepose per barn er standard. Jeg regner rundt 50 g godteri for 3–4-åringer, 100 g for 5–6-åringer og 125 g for 7–9-åringer, og det er de mengdene kalkulatoren bruker. For de minste bør posen være uten harde drops, hele nøtter og annet som er lett å sette i halsen. En liten ting som ikke er godteri (et viskelær eller en ballong) gjør posen fin uten mer sukker.

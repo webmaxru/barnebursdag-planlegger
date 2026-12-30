@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "hvor-mye-mat-til-barnebursdag",
     "barnehagebursdag",
@@ -30,7 +30,16 @@
       "a": "Det varierer mellom merker. Prima Lavpris husholdningssaft på 1,5 liter gir 9 liter ferdig saft (1 del saft til 5 deler vann), mens Lerum uten tilsatt sukker blandes 1 til 4. Sjekk flasken, og bland gjerne litt tynnere til barn."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Drikk vann!",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/drikk-vann"
+    },
+    {
+      "title": "Helsedirektoratet: Servering av kaker, kjeks, is, saft og liknende bør begrenses i barnehagen. Godteri, snacks og brus bør unngås",
+      "url": "https://www.helsedirektoratet.no/retningslinjer/mat-og-maltider-i-barnehagen/anbefalinger-for-mat-og-maltider-i-barnehagen/servering-av-kaker-kjeks-is-saft-og-liknende-bor-begrenses-i-barnehagen-godteri-snacks-og-brus-bor-unngas"
+    }
+  ]
 }
 ---
 Regn rundt 4 dl ferdig drikke per barn for 3–4-åringer, 5 dl for 5–6-åringer og 6 dl for 7–9-åringer. Det er tallene kalkulatoren bruker, og de gjelder en bursdag på cirka to timer. Det blir omtrent 2–3 dl i timen, eller to–tre kopper per barn. Sett alltid frem vann i tillegg. For de eldste kan én boks brus per barn være en fin ekstra.

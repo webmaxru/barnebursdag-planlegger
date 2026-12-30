@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "hvor-mye-mat-til-barnebursdag",
     "pizza-til-barnebursdag",
@@ -30,7 +30,16 @@
       "a": "Ost og rømme inneholder melk, og vanlige tortillalefser inneholder gluten. Sjekk også kjøttdeig og krydder, og spør foreldrene."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: Kjøkkenhygiene",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/kjokkenhygiene"
+    },
+    {
+      "title": "Mattilsynet: Råd for oppbevaring av mat og drikke",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/rad-for-oppbevaring-av-mat"
+    }
+  ]
 }
 ---
 Taco er et godt alternativ til pølser og pizza, særlig for 6–9-åringer som kjenner fredagstacoen hjemmefra. For de yngste regner jeg 60–80 g kjøttdeig og 1–2 små lefser per barn. For 7–9-åringer blir det 100–120 g kjøttdeig og 2–3 lefser. Hold krydderet mildt og sett tilbehøret frem i skåler, så bygger barna sin egen.
@@ -84,7 +93,7 @@ Avokado, rødløk, jalapeño og bønner blir ofte stående igjen når det bare e
 
 ## Buffet-logistikk
 
-Taco blir enklest som buffet. Sett skålene på rekke: lefser først, så kjøttdeig, så ost og grønnsaker, saus til slutt. Da går køen i én retning.
+Taco blir enklest som buffet. Sett skålene på rekke: lefser først, så kjøttdeig, så ost og grønnsaker, saus til slutt. Da går køen i én retning. Kjøttdeig skal gjennomstekes, ifølge Mattilsynet – stek den helt gjennom før du holder den varm.
 
 1. Lag kjøttdeigen ferdig før gjestene kommer, og hold den varm i en gryte på lav varme.
 2. Varm lefsene kort i ovnen eller mikroen, pakket i et rent kjøkkenhåndkle så de holder seg myke.

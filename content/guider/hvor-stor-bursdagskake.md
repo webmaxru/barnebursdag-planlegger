@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "sjokoladekake-i-langpanne",
     "blotkake-til-barnebursdag",
@@ -31,7 +31,16 @@
       "a": "Like mange som barnet fyller år. Kjøp gjerne ett ekstra i tilfelle et lys knekker."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: De 14 allergenene som alltid skal merkes",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/slik-skal-allergenene-merkes/de-14-allergenene"
+    },
+    {
+      "title": "Helsedirektoratet: Godteri, snacks og søte bakevarer bør begrenses",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/godteri-snacks-og-sote-bakevarer-bor-begrenses"
+    }
+  ]
 }
 ---
 Ett kakestykke per barn holder for 3–6-åringer. For 7–9-åringer regner jeg rundt 1,25 stykke. En langpanne på ca. 30 × 40 cm gir 20–24 stykker og rekker til de fleste barnebursdager, og en rund bløtkake på 24 cm gir 10–12. Kommer det mer enn 10–12 gjester, eller blir foreldrene igjen? Da trenger du en langpanne eller to kaker.

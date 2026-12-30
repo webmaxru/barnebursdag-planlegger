@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "planlegging",
   "date": "2026-10-17",
-  "updated": "2026-11-25",
+  "updated": "2026-12-30",
   "related": [
     "invitasjon-til-barnebursdag",
     "hvor-mye-mat-til-barnebursdag",
@@ -31,7 +31,16 @@
       "a": "Bak eller hent kaken, kjøp ferskvarer, fyll godteposer, gjør klar lekene og sett fram servise. Jo mer som er klart kvelden før, desto roligere blir selve dagen."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: Råd for oppbevaring av mat og drikke",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/rad-for-oppbevaring-av-mat"
+    },
+    {
+      "title": "Mattilsynet: De 14 allergenene som alltid skal merkes",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/slik-skal-allergenene-merkes/de-14-allergenene"
+    }
+  ]
 }
 ---
 Del jobben i små biter, så blir den overkommelig. Bestem dato og gjester fire uker før, send invitasjonen to–tre uker før, kjøp tørrvarer uken før og ferskvarer dagen før. Da er selve dagen mest pynting, lek og kake. Her får du planen uke for uke, en sjekkliste og forslag til hvem som kan gjøre hva.
