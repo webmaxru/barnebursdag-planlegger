@@ -74,7 +74,12 @@ override it. Without the key PostHog is a no-op and local dev only warns.
   across page loads — the guide → calculator funnel instead joins on the cookieless
   `distinct_id` hash (same sentinel, same proxy, same browser and day on both surfaces) plus
   `$referrer`; filter guide steps with `surface = 'prerendered'` and `$pathname` starting
-  `/guider/`. The app shell does not get the beacon; the calculator already
+  `/guider/`. The beacon must send `$raw_user_agent` (as posthog-js does): it is a cookieless
+  hash input, ingestion silently drops cookieless events without it
+  (`cookieless_missing_user_agent`, capture still returns 200), and PostHog strips it and the
+  IP before storage. The Kakeklar project's `cookieless_server_hash_mode` is 2 (stateful,
+  enabled) — verified via the API 2026-12-30; if it were 0 every cookieless event would drop
+  as `cookieless_team_disabled`. The app shell does not get the beacon; the calculator already
   loads posthog-js. `scripts/verify-production-build.mjs` fails the production build if a guide
   lacks the beacon (including its utm/pageleave markers) while a key is configured, and
   `e2e/build-config.spec.ts` asserts the guide request fires, preserves `utm_source`, strips

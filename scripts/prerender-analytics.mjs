@@ -12,6 +12,10 @@
 //   sends the same sentinel through the same proxy, the derived hash is the
 //   same for the same browser on the same day, so a guide -> calculator
 //   funnel joins on distinct_id (plus $referrer) without storing anything.
+//   The hash inputs are day + IP + $host + $raw_user_agent: posthog-js sends
+//   $raw_user_agent as a property, and ingestion silently drops cookieless
+//   events without it (cookieless_missing_user_agent), so the beacon must
+//   send it too. PostHog strips it (and the IP) before storing the event.
 // - the query string is stripped except an allow-list of campaign parameters
 //   (utm_source/medium/campaign/term/content), each sanitised and truncated,
 //   so shared plan links and search terms never reach analytics but campaign
@@ -85,6 +89,7 @@ export function prerenderAnalyticsSnippet(env = process.env) {
                 $current_url: currentUrl,
                 $title: document.title,
                 $referrer: referrer,
+                $raw_user_agent: navigator.userAgent || '',
                 surface: 'prerendered'
               },
               utm,

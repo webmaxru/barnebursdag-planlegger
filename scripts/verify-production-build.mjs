@@ -46,8 +46,10 @@ if (posthogKey) {
   if (!guide.includes('data-kakeklar-analytics="posthog-cookieless"') || !guide.includes(posthogKey)) {
     throw new Error('Prerendered guide is missing the cookieless PostHog pageview beacon.');
   }
-  // Campaign attribution + session/pageleave pairing must ship with it.
-  for (const marker of ["'utm_source'", "'$pageleave'", '$session_id']) {
+  // Campaign attribution + session/pageleave pairing must ship with it, as
+  // must $raw_user_agent (cookieless hash input; without it ingestion drops
+  // the event silently).
+  for (const marker of ["'utm_source'", "'$pageleave'", '$session_id', '$raw_user_agent']) {
     if (!guide.includes(marker)) {
       throw new Error(`Prerendered guide beacon is missing ${marker}.`);
     }

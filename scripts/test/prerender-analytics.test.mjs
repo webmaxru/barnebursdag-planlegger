@@ -42,6 +42,7 @@ function runBeacon(search, referrer = '') {
       search
     },
     document: { title: 'Guide', referrer },
+    navigator: { userAgent: 'Mozilla/5.0 (test) Chrome/131.0' },
     fetch: (url, options) => {
       requests.push({ url, payload: JSON.parse(options.body) });
       return Promise.resolve();
@@ -64,6 +65,10 @@ test('beacon preserves sanitised utm_* and strips every other parameter', () => 
   const { payload } = requests[0];
   assert.equal(payload.event, '$pageview');
   assert.equal(payload.distinct_id, '$posthog_cookieless');
+  // Required cookieless hash input; ingestion drops the event without it
+  // (cookieless_missing_user_agent) and strips it before storage.
+  assert.equal(payload.properties.$raw_user_agent, 'Mozilla/5.0 (test) Chrome/131.0');
+  assert.equal(payload.properties.$host, 'kakeklar.no');
   assert.equal(payload.properties.utm_source, 'battle-test');
   assert.equal(payload.properties.utm_medium, 'email');
   assert.equal(payload.properties.utm_campaign, 'januar 2027');
