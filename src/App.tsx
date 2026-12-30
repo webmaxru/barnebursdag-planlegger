@@ -8,6 +8,7 @@ import Garland from './components/Garland';
 import MenyCart from './components/MenyCart';
 import AgentPrompt from './components/AgentPrompt';
 import FeaturedGuides from './components/FeaturedGuides';
+import TrustLine from './components/TrustLine';
 import { computePlan } from './lib/engine';
 import { krRange } from './lib/format';
 import { loadCatalog, saveCatalog, parseConfig, writeConfig, shareUrl } from './lib/store';
@@ -149,6 +150,7 @@ export default function App() {
         <p className="hero-eyebrow">Barnebursdag · uten stress</p>
         <h1>Kakeklar</h1>
         <p className="hero-sub">Riktig mengde til barnebursdagen – på to glidere.</p>
+        <TrustLine />
         <div className="hero-actions">
           <button type="button" data-testid="open-wizard" className="btn btn--primary btn--lg" onClick={() => setView('wizard')}>
             ✨ Veiviser

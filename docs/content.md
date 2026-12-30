@@ -65,10 +65,14 @@ the whole site as one page — the direct cause of the AdSense "low value conten
 
 Optional build-time env:
 
-- `VITE_ADSENSE_CLIENT` — AdSense publisher; defaults to `ca-pub-6118980043742623` (set `off` to build without ads).
-  Injects the account meta into every page, but the loader (`adsbygoogle.js`, once per page) only into guides and recipes, with
-  the in-article (4250080584) + multiplex (3563684870) units into guides and recipes (`withAds` in
-  `scripts/prerender.mjs`). Publish the AdSense consent message (CMP) before deploying.
+- `VITE_ADSENSE_CLIENT` — AdSense publisher; defaults to `ca-pub-6118980043742623` (set `off` to drop the meta tag too).
+  The account meta goes into every page and `public/ads.txt` is always served, so site verification keeps working.
+- `VITE_ADSENSE_UNITS` — ad units are **hidden by default** (blank labelled boxes while the site is unapproved hurt
+  readers and reviewers). Only with `VITE_ADSENSE_UNITS=1` does prerender emit the loader (`adsbygoogle.js`, once per
+  page) and the in-article (4250080584) + multiplex (3563684870) units into guides and recipes (`withAds` in
+  `scripts/prerender.mjs`). Publish the AdSense consent message (CMP) before enabling units.
+- `VITE_POSTHOG_KEY` / `VITE_POSTHOG_HOST` — when the key is set, prerender injects the cookieless PostHog
+  `$pageview` beacon into every prerendered page (see [analytics.md](analytics.md)).
 - `VITE_CONTACT_EMAIL=…` — optional override for the address on `/kontakt`. When it is unset, the build
   uses `salnikov@gmail.com`. Production builds still pass the Actions variable `CONTACT_EMAIL` when it is set.
 

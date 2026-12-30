@@ -21,9 +21,20 @@ test('the current price index has one cheapest store, a CSV, and totals that mat
   assert.match(csv, /REMA 1000/);
 });
 
+test('stale index is labelled as the last measurement, with no invented next date', () => {
+  assert.doesNotMatch(data.title, /^Ny:/);
+  assert.match(data.title, /siste måling/);
+  assert.match(data.lead, /desembermålingen er ikke publisert ennå/);
+  assert.match(guide.body, /siste publiserte måling; desembermålingen er ikke publisert ennå/);
+  assert.doesNotMatch(guide.body, /25\. desember|Neste oppdatering/);
+  const html = prisindeksTeaserHtml(data);
+  assert.match(html, /Prisindeks · siste måling/);
+  assert.doesNotMatch(html, />Ny</);
+});
+
 test('the teaser and Dataset use the same current month', () => {
   const html = prisindeksTeaserHtml(data);
-  assert.match(html, new RegExp(data.title));
+  assert.match(html, new RegExp(data.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(html, /679,50 kr/);
   assert.match(html, /href="\/guider\/prisindeks-bursdagskurv"/);
   assert.match(html, /Billigst/);

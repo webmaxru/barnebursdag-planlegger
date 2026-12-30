@@ -3,6 +3,7 @@ import Slider from './Slider';
 import Footer from './Footer';
 import Garland from './Garland';
 import FeaturedGuides from './FeaturedGuides';
+import TrustLine from './TrustLine';
 import type { MainDish, PartyConfig } from '../lib/types';
 import { track } from '../lib/analytics';
 import { BARNEHAGE_INFO, HJEMME_INFO } from '../lib/checklist';
@@ -64,6 +65,7 @@ export default function Wizard({ cfg, onChange, onFinish, onSkip }: Props) {
           Hopp over
         </button>
       </header>
+      <TrustLine />
 
       <FeaturedGuides />
 

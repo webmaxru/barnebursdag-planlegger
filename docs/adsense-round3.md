@@ -1,5 +1,7 @@
 # AdSense round 3: audit, changes and what is left
 
+> **Units hidden (30 Dec 2026):** blank AdSense units are no longer emitted; the account meta tag and `ads.txt` stay for verification. Units return only with `VITE_ADSENSE_UNITS=1` after approval — see [content.md](content.md). This document is the historical analysis; do not re-apply from it without a fresh decision.
+
 Google's answer to the second review (October 2026) was "Low value content": the site must provide substantial
 unique value, show ongoing curation and structural maintenance, and generate genuine user interest.
 

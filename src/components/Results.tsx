@@ -91,7 +91,7 @@ function PrisindeksNote() {
   if (!cheapest) return null;
   return (
     <p className="prisindeks-note" data-testid="prisindeks-note">
-      Samme type kurv for {prisindeks.guests} barn kostet {cheapest.total} kr hos {cheapest.name} i {prisindeks.periodLabel}
+      Samme type kurv for {prisindeks.guests} barn kostet {cheapest.total} kr hos {cheapest.name} i {prisindeks.periodLabel} (siste måling)
       {others.length ? `, mot ${others.map((store) => `${store.total} kr hos ${store.name}`).join(' og ')}` : ''}.{' '}
       <a href={prisindeks.guide}>Se prisindeksen</a>
     </p>

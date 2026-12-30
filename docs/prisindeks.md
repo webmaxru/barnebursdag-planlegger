@@ -14,7 +14,7 @@ The index is one ordinary guide plus a small data file and a CSV. The homepage t
 
 ```json
 {
-  "title": "Ny: Prisindeks for barnebursdag – november 2026",
+  "title": "Prisindeks for barnebursdag – november 2026 (siste måling)",
   "lead": "Kjernekurv for 10 barn, samlet 25. november 2026. REMA 1000 var billigst.",
   "collected": "2026-11-25",
   "period": "2026-11",
@@ -44,3 +44,14 @@ Do this around the 25th. The basket and the rules stay the same; only the prices
 6. Build and deploy as usual. The homepage teaser and the calculator note pick up `latest.json` with no other edit.
 
 The sentences in the budget, quantity and planning guides only link to the index. They do not contain the month's prices, so they stay as they are.
+
+## If a month is missed (stale index)
+
+Never invent the missing month's prices or promise a new date. Instead, label what exists honestly:
+
+1. `latest.json`: drop any "Ny:" prefix, add "(siste måling)" to `title`, and say in `lead` that the next month is not published yet.
+2. The article: date line and closing section say the same; remove "next update around the 25th" promises.
+3. Linking guides: no "akkurat nå" / "hver måned" claims — refer to "siste måling (month year)".
+4. Add a dated `/nytt` entry saying the measurement is delayed.
+
+This is the state as of 30 Dec 2026: November 2026 is the last published measurement, December is not published.

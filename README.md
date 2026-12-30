@@ -18,7 +18,7 @@ decorations) plus a printable checklist and timeline. Everything else is optiona
 - **Fully configurable goods list** — edit quantities, pack sizes and prices, add/remove items, import/export JSON. Saved locally.
 - **Live prices (optional)** — "Sjekk pris" looks up real Norwegian grocery prices via the [Kassal.app](https://kassal.app) API (server-side proxy).
 - **Built to share** — state lives in the URL (`?gjester=14&alder=7`), native Web Share, print/PDF, installable PWA.
-- **Norwegian-first, GDPR-clean** — no cookies, no tracking, no account.
+- **Norwegian-first, GDPR-clean** — no account; analytics is cookieless (nothing stored in the browser), on the calculator and on every prerendered guide.
 - **Refined, accessible UI** — a calm Scandinavian look (self-hosted type, warm-paper + berry palette) rather than a generic kids theme; keyboard-focusable, `prefers-reduced-motion`-aware, and print-friendly.
 
 ## 🤖 AI agents (agentprose)
@@ -98,7 +98,12 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which:
 | `APPINSIGHTS_CONNECTION_STRING` | Build-time value embedded for the browser telemetry SDK. |
 
 Repository variables `ANALYTICS_ENABLED` and `FEATURE_MENY_CART` control the production frontend
-build. `KASSAL_API_KEY` remains a Static Web Apps API environment variable. The Free resource is defined in
+build. The `VITE_POSTHOG_KEY` secret enables cookieless PostHog on the calculator and, via a small
+pageview beacon injected by `scripts/prerender.mjs`, on prerendered guides/recipes/trust pages
+(see [docs/analytics.md](docs/analytics.md)). AdSense units are hidden by default — the account
+meta tag and `public/ads.txt` stay for verification, and units only return with
+`VITE_ADSENSE_UNITS=1` once the site is approved. `KASSAL_API_KEY` remains a Static Web Apps API
+environment variable. The Free resource is defined in
 [`infra/static-web-app.bicep`](infra/static-web-app.bicep). See [deployment.md](docs/deployment.md) for
 provisioning, custom-domain cutover, and rollback instructions.
 
@@ -124,7 +129,7 @@ api/                     Managed Functions + shared API handlers
 server/index.js          Local/E2E adapter (static dist/ + shared /api handlers)
 index.html               SPA entry (meta, OG, JSON-LD, PWA)
 src/lib/                 types · catalog (default goods) · engine · checklist · store · kassal · format
-src/components/          Slider · Controls · Results · ConfigEditor
+src/components/          Slider · Controls · Results · ConfigEditor · TrustLine (audience/author/method line)
 public/                  manifest, service worker, icons
 infra/static-web-app.bicep  Azure Static Web Apps Free resource + API settings
 .github/workflows/       test gate → Azure Static Web Apps

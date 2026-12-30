@@ -3,7 +3,7 @@
   "title": "Nytt på Kakeklar",
   "description": "Hva som er nytt og endret på Kakeklar, med dato: nye guider, prisindeksen, endringer i kalkulatoren og oppdaterte sider om hvem som står bak.",
   "date": "2026-11-25",
-  "updated": "2026-12-02",
+  "updated": "2026-12-30",
   "section": "sider",
   "slug": "nytt"
 }
@@ -12,13 +12,19 @@ Her står de viktigste endringene på Kakeklar, med den nyeste øverst. Små ret
 
 ## Desember 2026
 
+**30. desember 2026**
+- Forsiden sier nå tydelig hvem Kakeklar er for og hvem som har laget den: for norske foreldre, laget av [Maxim Salnikov](/om-utvikleren), far til to barn, med lenke til [hvordan mengdene beregnes](/guider/slik-beregner-kakeklar).
+- [Prisindeksen](/guider/prisindeks-bursdagskurv) er merket som siste måling fra november 2026. Desembermålingen er ikke publisert ennå, og siden lover ikke lenger en dato før tallene er hentet.
+- Tomme annonseplasser vises ikke lenger i guidene. De sto som blanke bokser mens Kakeklar venter på annonsegodkjenning.
+- Guidene og oppskriftene telles nå med i den cookieløse bruksstatistikken, på samme måte som kalkulatoren: ingen informasjonskapsler og ingenting lagret i nettleseren. Se [personvern](/personvern).
+
 **2. desember 2026**
 - Ny: [Bursdag på lekeland eller hjemme? Prisene for 10 barn](/guider/lekeland-eller-hjemme-pris). Jeg sjekket bursdagspakker hos ti lekeland, trampolineparker, bowling- og klatresentre og sammenlignet dem med hjemmefesten. Tallene ligger i en [nedlastbar datafil (CSV)](/prisindeks/lekeland-2026-11.csv).
 
 ## November 2026
 
 **25. november 2026**
-- Ny: [Prisindeks for barnebursdag](/guider/prisindeks-bursdagskurv). Jeg sjekket hva den samme bursdagskurven for 10 barn koster hos Oda, MENY og REMA 1000. Alle priser ligger også i en [nedlastbar datafil (CSV)](/prisindeks/2026-11.csv). Indeksen oppdateres rundt den 25. hver måned.
+- Ny: [Prisindeks for barnebursdag](/guider/prisindeks-bursdagskurv). Jeg sjekket hva den samme bursdagskurven for 10 barn koster hos Oda, MENY og REMA 1000. Alle priser ligger også i en [nedlastbar datafil (CSV)](/prisindeks/2026-11.csv).
 - Forsiden viser nyeste prisindeks, og guidene om budsjett, mat og planlegging lenker til den.
 - [Kontaktsiden](/kontakt) viser nå e-postadressen min direkte.
 - [Om utvikleren](/om-utvikleren) er skrevet om, med bilde og litt om hvorfor jeg lager Kakeklar som pappa til to barn på 15 og 4 år.

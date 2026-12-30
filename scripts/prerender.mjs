@@ -7,15 +7,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadPages, renderBody, hubPages, jsonLd, breadcrumbsHtml, pageMeta, metaHtml, esc, SITE, SITE_NAME, AUTHOR, AGENTPROSE_SNIPPET, resolveContactEmail } from './content.mjs';
 import { staticWebAppConfig } from './content-routes.mjs';
+import { prerenderAnalyticsSnippet } from './prerender-analytics.mjs';
 
 const dist = path.resolve('dist');
 const indexHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const cssLinks = [...indexHtml.matchAll(/<link rel="stylesheet"[^>]*>/g)].map((m) => m[0]).join('\n    ');
 if (!cssLinks) throw new Error('prerender: no stylesheet link found in dist/index.html');
-// AdSense publisher (same account and units as bpmtech.no). Set VITE_ADSENSE_CLIENT=off to build without ads.
+// AdSense publisher (same account as bpmtech.no). The account meta tag and
+// public/ads.txt stay on every build for site verification, but ad *units* are
+// hidden by default: until the site is approved they render as blank labelled
+// boxes, which hurts readers and reviewers alike. Set VITE_ADSENSE_UNITS=1 to
+// emit the loader + units again (guides/recipes only). Set
+// VITE_ADSENSE_CLIENT=off to drop the meta tag as well.
 const DEFAULT_ADSENSE_CLIENT = 'ca-pub-6118980043742623';
 const adsenseEnv = (process.env.VITE_ADSENSE_CLIENT ?? '').trim();
 const adsenseClient = /^(off|false|0|none)$/i.test(adsenseEnv) ? '' : adsenseEnv || DEFAULT_ADSENSE_CLIENT;
+const adsenseUnits = adsenseClient && (process.env.VITE_ADSENSE_UNITS ?? '').trim() === '1';
 const AD_SLOTS = { inArticle: '4250080584', multiplex: '3563684870' };
 const contactEmail = resolveContactEmail();
 const today = new Date().toISOString().slice(0, 10);
@@ -30,14 +37,15 @@ const { pages, bySlug } = loadPages();
 const all = [...pages.map((p) => ({ ...p, html: renderBody(p, bySlug, contactEmail) })), ...hubPages(pages)];
 
 // The account meta tag goes on every page (site connection/verification, support.google.com/adsense/answer/7584263).
-// The loader script only goes on pages that actually carry ad units (guides and recipes), so trust pages, hubs and the
-// calculator never get ads, not even Auto ads, and the home page does not pay the loader's main-thread cost.
+// The loader script only goes on pages that actually carry ad units (guides and recipes, and only when
+// VITE_ADSENSE_UNITS=1), so trust pages, hubs and the calculator never get ads, not even Auto ads, and no
+// page pays the loader's main-thread cost while units are hidden.
 const adsenseMeta = adsenseClient ? `<meta name="google-adsense-account" content="${esc(adsenseClient)}" />` : '';
-const adsenseLoader = adsenseClient
+const adsenseLoader = adsenseUnits
   ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(adsenseClient)}" crossorigin="anonymous"></script>`
   : '';
 
-// Ad units: only on guides and recipes (never on trust pages, hubs, the 404 or the calculator).
+// Ad units (opt-in via VITE_ADSENSE_UNITS=1): only on guides and recipes (never on trust pages, hubs, the 404 or the calculator).
 // One in-article unit mid-article, one multiplex unit at the end. Each is labelled «Annonser», has its
 // Label «Annonser» is one of the two labels AdSense allows in Norwegian (support.google.com/adsense/answer/1346295?hl=no).
 // height reserved in CSS (no layout shift) and is only activated when it nears the viewport.
@@ -51,7 +59,7 @@ function adUnit(kind) {
 /** Inserts the in-article unit before the h2 nearest the middle of the article prose (outside the recipe card,
  *  FAQ, sources and «Les også»), and the multiplex unit at the very end. Short articles get no in-article unit. */
 function withAds(page, html) {
-  if (!adsenseClient || !AD_SECTIONS.has(page.section)) return html;
+  if (!adsenseUnits || !AD_SECTIONS.has(page.section)) return html;
   const tail = html.search(/<section class="content-(faq|sources)"|<aside class="content-related"/);
   const proseEnd = tail === -1 ? html.length : tail;
   const card = html.indexOf('<section class="recipe-card"');
@@ -95,6 +103,10 @@ const adScript = `<script>
       })();
     </script>`;
 
+// Cookieless PostHog pageview for static pages (see scripts/prerender-analytics.mjs).
+// The app shell does not get it: the calculator already loads posthog-js.
+const analyticsSnippet = prerenderAnalyticsSnippet();
+
 const footer = `<footer class="foot">
       <p>Kakeklar er gratis · ingen innlogging · for norske foreldre. Mengdene er anbefalinger – juster fritt.</p>
       <nav class="foot-nav" aria-label="Informasjon">
@@ -109,7 +121,7 @@ function document(page) {
   const html = page.html;
   const ld = JSON.stringify(jsonLd(page, bySlug)).replace(/</g, '\\u003c');
   const ogImage = page.image?.png ? SITE + page.image.png : `${SITE}/og-image.png`;
-  const hasAds = adsenseClient && AD_SECTIONS.has(page.section);
+  const hasAds = adsenseUnits && AD_SECTIONS.has(page.section);
   const ogType = page.section === 'guider' || page.section === 'oppskrifter' ? 'article' : 'website';
   return `<!doctype html>
 <html lang="nb">
@@ -147,6 +159,7 @@ function document(page) {
     ${hasAds ? adsenseLoader : ''}
     ${page.path === '/personvern' ? `<script src="/consent.js" data-publisher="${esc((adsenseClient || DEFAULT_ADSENSE_CLIENT).replace(/^ca-/, ''))}"></script>` : ''}
     ${AGENTPROSE_SNIPPET}
+    ${analyticsSnippet}
   </head>
   <body>
     <div class="content-page">
@@ -189,7 +202,8 @@ fs.writeFileSync(path.join(dist, '404.html'), document({
 }).replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />', '<meta name="robots" content="noindex" />').replace(/<link rel="canonical"[^>]*>\n/, ''));
 
 // App shell (dist/index.html).
-// App shell: font preloads, the AdSense account meta tag and the agentprose snippet. No ad loader: the calculator carries no ad units.
+// App shell: font preloads, the AdSense account meta tag and the agentprose snippet. No ad loader or units,
+// and no prerender analytics beacon: the calculator carries posthog-js itself.
 fs.writeFileSync(path.join(dist, 'index.html'), indexHtml.replace('</head>', `    ${fontPreloads}\n${adsenseMeta ? `    ${adsenseMeta}\n` : ''}    ${AGENTPROSE_SNIPPET}\n  </head>`));
 
 // sitemap.xml: home + every content page, with real lastmod dates.
@@ -209,4 +223,4 @@ const base = JSON.parse(fs.readFileSync(path.join(dist, 'staticwebapp.config.jso
 const swa = staticWebAppConfig(base);
 fs.writeFileSync(path.join(dist, 'staticwebapp.config.json'), JSON.stringify(swa, null, 2) + '\n');
 
-console.log(`prerender: ${count} pages, sitemap ${urls.length} urls, ${swa.routes.length} routes${adsenseClient ? `, AdSense on (${adsenseClient}), ad units on ${adPages} pages` : ', AdSense off (VITE_ADSENSE_CLIENT=off)'}, contact ${contactEmail}`);
+console.log(`prerender: ${count} pages, sitemap ${urls.length} urls, ${swa.routes.length} routes${adsenseClient ? `, AdSense meta on (${adsenseClient}), ad units ${adsenseUnits ? `on ${adPages} pages` : 'hidden (VITE_ADSENSE_UNITS unset)'}` : ', AdSense off (VITE_ADSENSE_CLIENT=off)'}, analytics ${analyticsSnippet ? 'cookieless pageview on prerendered pages' : 'off (no VITE_POSTHOG_KEY)'}, contact ${contactEmail}`);

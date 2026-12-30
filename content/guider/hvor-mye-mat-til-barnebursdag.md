@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-11-25",
+  "updated": "2026-12-30",
   "related": [
     "hvor-mye-drikke-til-barnebursdag",
     "hvor-stor-bursdagskake",
@@ -102,7 +102,7 @@ For å gjøre regnestykket konkret: ti seksåringer, pølser som hovedrett, halv
 
 Pakningsstørrelsene er beregningsverdier, ikke en garanti for hva som finnes i butikken. Sjekk etiketten på varen du kjøper, og endre pakkestørrelsen hvis du bruker en annen pakke.
 
-Hva en handleliste som denne kostet i butikk, måler jeg hver måned i [prisindeksen for barnebursdag](/guider/prisindeks-bursdagskurv).
+Hva en handleliste som denne kostet i butikk, har jeg målt i [prisindeksen for barnebursdag](/guider/prisindeks-bursdagskurv).
 
 ## Hva med de voksne?
 

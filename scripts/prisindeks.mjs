@@ -33,7 +33,7 @@ export function prisindeksTeaserHtml(data = loadPrisindeks()) {
         <small>${esc(store.perChild)}</small>
       </li>`).join('');
   return `<aside class="prisindeks-teaser" aria-labelledby="prisindeks-teaser-title">
-      <p class="pi-kicker">Ny</p>
+      <p class="pi-kicker">Prisindeks · siste måling</p>
       <h2 id="prisindeks-teaser-title">${esc(data.title)}</h2>
       <p>${esc(data.lead)}</p>
       <ol class="pi-prices">${rows}</ol>
