@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "mengder",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "hvor-mye-mat-til-barnebursdag",
     "pizza-til-barnebursdag",
@@ -31,7 +31,20 @@
       "a": "Kyllingpølser er det vanligste alternativet. Skal pølsene være halal, må de være merket halal, så sjekk pakken og spør foreldrene."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: Kjøkkenhygiene",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/kjokkenhygiene"
+    },
+    {
+      "title": "Mattilsynet: Råd for å redusere helseskadelige stoffer ved grilling",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/forbrukere/rad-for-a-redusere-helseskadelige-stoffer-ved-grilling"
+    },
+    {
+      "title": "Helsedirektoratet: Velg oftere fisk og sjømat, bønner og linser enn rødt kjøtt. Spis minst mulig bearbeidet kjøtt",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/kostradene-og-naeringsstoffer/kostrad-for-befolkningen/velg-oftere-fisk-og-sjomat-bonner-og-linser-enn-rodt-kjott-spis-minst-mulig-bearbeidet-kjott"
+    }
+  ]
 }
 ---
 Pølser i lompe er den klassiske barnebursdagsmaten i Norge. Det er billig og enkelt, og de fleste barn spiser det. Regn 1,5 pølser per barn for 3–4-åringer, 2 for 5–6-åringer og 2,5 for 7–9-åringer. Kjøp like mange lomper eller pølsebrød, pluss 15 prosent ekstra. Én flaske ketchup og én tube sennep holder til de fleste bursdager.
@@ -55,7 +68,7 @@ Kalkulatoren lar deg velge fordelingen og legger 15 prosent ekstra på brødet u
 
 Begge fungerer. Wienerpølser er tynnere og mildere og blir ofte foretrukket av de yngste. Grillpølser er tykkere, og én grillpølse metter mer enn én wienerpølse, så velger du grillpølser til 3–4-åringer, kan du gjerne kutte dem i to.
 
-Kokte pølser er det enkleste innendørs. Varm dem i vann som så vidt småkoker, ikke kraftig koking, ellers sprekker de. Pølsene skal bli varme helt gjennom. Hold dem varme i vannet på lav varme mens festen pågår.
+Kokte pølser er det enkleste innendørs. Varm dem i vann som så vidt småkoker, ikke kraftig koking, ellers sprekker de. Pølsene skal bli varme helt gjennom. Hold dem rykende varme i vannet på lav varme mens festen pågår, ca. 60 °C ifølge Mattilsynet.
 
 Grillede pølser er fint til utebursdag om sommeren. Grill dem på middels varme, så de blir gjennomvarme uten å bli brent utenpå. Ha en voksen ved grillen hele tiden, og hold barna på avstand.
 

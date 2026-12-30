@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "planlegging",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "polsefest-barnebursdag",
     "leker-til-barnebursdag-6-9-ar",
@@ -34,6 +34,10 @@
     {
       "title": "DSB: Husk bålforbudet fra 15. april",
       "url": "https://www.dsb.no/aktuelt/husk-balforbudet-fra-15.-april"
+    },
+    {
+      "title": "Mattilsynet: Råd for oppbevaring av mat og drikke",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/rad-for-oppbevaring-av-mat"
     }
   ]
 }

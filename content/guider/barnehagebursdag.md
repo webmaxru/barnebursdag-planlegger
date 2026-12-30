@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "barnehage",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "allergier-i-barnebursdag",
     "hvor-mye-mat-til-barnebursdag",
@@ -34,6 +34,10 @@
     {
       "title": "Helsedirektoratet: Anbefalinger for mat og måltider i barnehagen",
       "url": "https://www.helsedirektoratet.no/retningslinjer/mat-og-maltider-i-barnehagen/anbefalinger-for-mat-og-maltider-i-barnehagen"
+    },
+    {
+      "title": "Helsedirektoratet: Servering av kaker, kjeks, is, saft og liknende bør begrenses i barnehagen. Godteri, snacks og brus bør unngås",
+      "url": "https://www.helsedirektoratet.no/retningslinjer/mat-og-maltider-i-barnehagen/anbefalinger-for-mat-og-maltider-i-barnehagen/servering-av-kaker-kjeks-is-saft-og-liknende-bor-begrenses-i-barnehagen-godteri-snacks-og-brus-bor-unngas"
     }
   ]
 }

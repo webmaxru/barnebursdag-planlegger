@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "aktiviteter",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "leker-til-barnebursdag-6-9-ar",
     "planlegg-barnebursdag-steg-for-steg",
@@ -30,14 +30,19 @@
       "a": "La barnet se på eller ha en rolig aktivitet ved siden av, for eksempel tegning. Mange blir med av seg selv etter en stund. Press gjør det ofte verre."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Barn 1–5 år bør være allsidig fysisk aktive med varierte bevegelser, aktiviteter og lek i minst 180 minutter fordelt utover dagen",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/fysisk-aktivitet-i-forebygging-og-behandling/barn-og-unge/barn-1-5-ar-rad-anbefaling-fysisk-aktivitet"
+    }
+  ]
 }
 ---
 For 3–5-åringer fungerer enkle leker der alle får være med hele tiden: stopp-dans, såpebobler, fiskedam, skattejakt med bilder og ballongjakt. Jeg ville planlagt fire til seks leker på fem til femten minutter hver. Legg inn en rolig aktivitet før kaken, og la leker med smådeler som kan svelges, ligge.
 
 ## Slik tenker du om lek for de minste
 
-Små barn leker ofte side om side mer enn sammen, og de mister fort konsentrasjonen. Det gjør ingenting – noen tips:
+Små barn leker ofte side om side mer enn sammen, og de mister fort konsentrasjonen. Det gjør ingenting. Helsedirektoratet anbefaler at 3–5-åringer er allsidig fysisk aktive minst 180 minutter fordelt utover dagen, så aktiv lek er en god del av festen – noen tips:
 
 - **Korte leker.** Fem til ti minutter er ofte nok.
 - **Ingen som går ut.** Gjør om leker slik at ingen må sitte og se på.

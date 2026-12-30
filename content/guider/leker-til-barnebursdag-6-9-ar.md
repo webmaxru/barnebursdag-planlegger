@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "aktiviteter",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "leker-til-barnebursdag-3-5-ar",
     "utebursdag-og-grillfest",
@@ -30,14 +30,19 @@
       "a": "Ha en innevariant av hver lek klar: skattejakten kan flyttes inn, stafetter kan bli tegnestafett, og quiz fungerer overalt."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Barn og unge 6–17 år bør være fysisk aktive i gjennomsnitt minst 60 minutter per dag i moderat til høy intensitet",
+      "url": "https://www.helsedirektoratet.no/faglige-rad/fysisk-aktivitet-i-forebygging-og-behandling/barn-og-unge/barn-unge-6-17-ar-rad-anbefaling-fysisk-aktivitet"
+    }
+  ]
 }
 ---
 Barn på 6–9 år vil ha litt utfordring, lag og en tydelig vinner. Festen blir likevel best når alle får være med hele veien. Skattejakt med gåter, quiz, pinata, limbo og stafetter er trygge valg. For en fest på tre timer holder fire til seks leker, og ha en innevariant klar i tilfelle været svikter.
 
 ## Hva som fungerer i denne alderen
 
-Seks- til niåringer kan følge regler, lese enkle gåter og samarbeide i lag. De liker å konkurrere, men tåler ikke alltid å tape foran vennene sine. Noen tips:
+Seks- til niåringer kan følge regler, lese enkle gåter og samarbeide i lag. De liker å konkurrere, men tåler ikke alltid å tape foran vennene sine. Helsedirektoratet anbefaler at barn og unge 6–17 år er fysisk aktive i gjennomsnitt minst 60 minutter per dag i moderat til høy intensitet, så aktive leker som sisten og stafetter passer godt. Noen tips:
 
 - **Del i lag**, og bytt lag mellom lekene så det jevner seg ut.
 - **Hold tempoet oppe.** En lek bør ikke vare lenger enn barna har det gøy.

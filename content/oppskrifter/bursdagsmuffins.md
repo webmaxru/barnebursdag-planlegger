@@ -6,7 +6,7 @@
   "section": "oppskrifter",
   "category": "oppskrifter",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "image": {
     "src": "/img/oppskrifter/bursdagsmuffins.svg",
     "png": "/img/oppskrifter/bursdagsmuffins.png",
@@ -39,7 +39,16 @@
       "a": "Ja, uglaserte muffins fryser fint. Tin dem på benken og pynt samme dag."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "Helsedirektoratet: Servering av kaker, kjeks, is, saft og liknende bør begrenses i barnehagen. Godteri, snacks og brus bør unngås",
+      "url": "https://www.helsedirektoratet.no/retningslinjer/mat-og-maltider-i-barnehagen/anbefalinger-for-mat-og-maltider-i-barnehagen/servering-av-kaker-kjeks-is-saft-og-liknende-bor-begrenses-i-barnehagen-godteri-snacks-og-brus-bor-unngas"
+    },
+    {
+      "title": "Mattilsynet: De 14 allergenene som alltid skal merkes",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/slik-skal-allergenene-merkes/de-14-allergenene"
+    }
+  ],
   "recipe": {
     "name": "Bursdagsmuffins",
     "yield": "12 muffins",

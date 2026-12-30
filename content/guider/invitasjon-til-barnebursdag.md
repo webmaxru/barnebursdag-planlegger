@@ -6,7 +6,7 @@
   "section": "guider",
   "category": "planlegging",
   "date": "2026-10-17",
-  "updated": "2026-10-25",
+  "updated": "2026-12-30",
   "related": [
     "planlegg-barnebursdag-steg-for-steg",
     "hvor-mange-gjester-i-barnebursdag",
@@ -30,7 +30,12 @@
       "a": "Send en kort og vennlig påminnelse et par dager etter svarfristen. Mange har bare glemt det, og en direkte melding gir som regel svar raskt."
     }
   ],
-  "sources": []
+  "sources": [
+    {
+      "title": "Mattilsynet: «Spor av»-merking (spormerking)",
+      "url": "https://www.mattilsynet.no/mat-og-drikke/merking-av-mat/spor-av-merking-spormerking"
+    }
+  ]
 }
 ---
 Send invitasjonen to–tre uker før. Den skal svare på alt foreldrene lurer på – dato, tid, sted, henting, svarfrist, et telefonnummer og et spørsmål om allergier. Under har jeg samlet en sjekkliste og tre ferdige tekster du kan kopiere og tilpasse.
