@@ -46,6 +46,12 @@ if (posthogKey) {
   if (!guide.includes('data-kakeklar-analytics="posthog-cookieless"') || !guide.includes(posthogKey)) {
     throw new Error('Prerendered guide is missing the cookieless PostHog pageview beacon.');
   }
+  // Campaign attribution + session/pageleave pairing must ship with it.
+  for (const marker of ["'utm_source'", "'$pageleave'", '$session_id']) {
+    if (!guide.includes(marker)) {
+      throw new Error(`Prerendered guide beacon is missing ${marker}.`);
+    }
+  }
   if (guide.includes('ad-slot') || guide.includes('adsbygoogle.js')) {
     throw new Error('Prerendered guide still carries blank AdSense units.');
   }

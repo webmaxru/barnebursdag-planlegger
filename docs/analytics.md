@@ -63,11 +63,22 @@ override it. Without the key PostHog is a no-op and local dev only warns.
   (`scripts/prerender-analytics.mjs`) whenever `VITE_POSTHOG_KEY` is set at build time. It POSTs to
   `<host>/i/v0/e/` (same reverse proxy) with the `$posthog_cookieless` sentinel distinct id,
   `$cookieless_mode: true` and `$process_person_profile: false` — no cookies, no
-  local/session storage, no persistent identifier, and only `origin + pathname` is sent (query
-  string and fragment are stripped). The app shell does not get the beacon; the calculator already
+  local/session storage, no persistent identifier. The query string and fragment are stripped
+  except an allow-list of campaign parameters (`utm_source`, `utm_medium`, `utm_campaign`,
+  `utm_term`, `utm_content`), each sanitised to a plain token of at most 100 characters and sent
+  both as `utm_*` properties and in `$current_url`, so campaign attribution survives while shared
+  plan links and search terms never reach analytics; `$referrer` is reduced to origin + path.
+  Each page view also gets random in-memory `$session_id`/`$pageview_id` values, and a
+  `$pageleave` (with `duration_seconds`) fires on `pagehide`, pairing with the pageview exactly
+  like the calculator's posthog-js events. Those ids are never stored, so they cannot join
+  across page loads — the guide → calculator funnel instead joins on the cookieless
+  `distinct_id` hash (same sentinel, same proxy, same browser and day on both surfaces) plus
+  `$referrer`; filter guide steps with `surface = 'prerendered'` and `$pathname` starting
+  `/guider/`. The app shell does not get the beacon; the calculator already
   loads posthog-js. `scripts/verify-production-build.mjs` fails the production build if a guide
-  lacks the beacon while a key is configured, and `e2e/build-config.spec.ts` asserts the guide
-  request fires with no `ph_*` storage. Without a key, prerendered pages ship no analytics.
+  lacks the beacon (including its utm/pageleave markers) while a key is configured, and
+  `e2e/build-config.spec.ts` asserts the guide request fires, preserves `utm_source`, strips
+  other parameters and stores no `ph_*` data. Without a key, prerendered pages ship no analytics.
 - **Logs:** service `kakeklar-web` — `plan share completed` (info, `src/App.tsx`), `meny cart creation
   completed` (info) and `meny cart creation failed` with `failure_kind` (error, `src/components/MenyCart.tsx`).
 - **Error tracking:** unhandled errors and rejections. CI uploads hidden source maps with
@@ -84,7 +95,8 @@ override it. Without the key PostHog is a no-op and local dev only warns.
 | Event | Fires when | Properties |
 |-------|-----------|------------|
 | *(pageView)* | App initialises | name `Kakeklar` |
-| `$pageview` (PostHog) | Prerendered guide/recipe/trust page loads | `$pathname`, `$title`, `$referrer` (no query string) |
+| `$pageview` (PostHog) | Prerendered guide/recipe/trust page loads | `$pathname`, `$title`, `$referrer` (origin + path), allow-listed `utm_*`, `$session_id`, `surface=prerendered` |
+| `$pageleave` (PostHog) | Prerendered page is left (`pagehide`) | `$session_id`, `$prev_pageview_pathname`, `duration_seconds`, allow-listed `utm_*` |
 | `wizard_started` | Wizard starts | – |
 | `wizard_step` | Wizard step changes | `step` |
 | `wizard_completed` | Wizard completes | – |
